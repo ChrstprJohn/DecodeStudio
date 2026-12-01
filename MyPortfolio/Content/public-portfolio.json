@@ -26,11 +26,11 @@
       "IsPublished": true
     },
     {
-      "Id": 3013,
-      "Title": "decodestudio — Selected Works",
+      "Id": 3011,
+      "Title": "Decode Studio — Creative Agency",
       "Description": "",
-      "ImagePath": "/images/landing-showcase/decodeeestudiooo.webp",
-      "WebsiteUrl": "https://decodeeestudiooo.chrbuilds.dev/",
+      "ImagePath": "/images/landing-showcase/decodeagency.webp",
+      "WebsiteUrl": "https://decodeagency.chrbuilds.dev/",
       "SortOrder": 2,
       "IsPublished": true
     },
@@ -44,11 +44,11 @@
       "IsPublished": true
     },
     {
-      "Id": 3016,
-      "Title": "Decode Studio — Photography",
+      "Id": 3004,
+      "Title": "DcdHotel",
       "Description": "",
-      "ImagePath": "/images/landing-showcase/photostudio-live.webp",
-      "WebsiteUrl": "https://photostudio-live.chrbuilds.dev/",
+      "ImagePath": "/images/landing-showcase/dcdhotel.webp",
+      "WebsiteUrl": "https://dcdhotel.chrbuilds.dev/",
       "SortOrder": 4,
       "IsPublished": true
     },
@@ -107,11 +107,11 @@
       "IsPublished": true
     },
     {
-      "Id": 3011,
-      "Title": "Decode Studio — Creative Agency",
+      "Id": 3013,
+      "Title": "decodestudio — Selected Works",
       "Description": "",
-      "ImagePath": "/images/landing-showcase/decodeagency.webp",
-      "WebsiteUrl": "https://decodeagency.chrbuilds.dev/",
+      "ImagePath": "/images/landing-showcase/decodeeestudiooo.webp",
+      "WebsiteUrl": "https://decodeeestudiooo.chrbuilds.dev/",
       "SortOrder": 11,
       "IsPublished": true
     },
@@ -152,11 +152,11 @@
       "IsPublished": true
     },
     {
-      "Id": 3004,
-      "Title": "DcdHotel",
+      "Id": 3016,
+      "Title": "Decode Studio — Photography",
       "Description": "",
-      "ImagePath": "/images/landing-showcase/dcdhotel.webp",
-      "WebsiteUrl": "https://dcdhotel.chrbuilds.dev/",
+      "ImagePath": "/images/landing-showcase/photostudio-live.webp",
+      "WebsiteUrl": "https://photostudio-live.chrbuilds.dev/",
       "SortOrder": 16,
       "IsPublished": true
     },
@@ -230,16 +230,16 @@
       "Item2": "Arch — Architecture & Interiors"
     },
     {
-      "Item1": "/images/landing-showcase/decodeeestudiooo.webp",
-      "Item2": "decodestudio — Selected Works"
+      "Item1": "/images/landing-showcase/decodeagency.webp",
+      "Item2": "Decode Studio — Creative Agency"
     },
     {
       "Item1": "/images/landing-showcase/dcd-arch-studio.webp",
       "Item2": "Decode — Interior Design"
     },
     {
-      "Item1": "/images/landing-showcase/photostudio-live.webp",
-      "Item2": "Decode Studio — Photography"
+      "Item1": "/images/landing-showcase/dcdhotel.webp",
+      "Item2": "DcdHotel"
     },
     {
       "Item1": "/images/landing-showcase/dcdonut.webp",
@@ -266,8 +266,8 @@
       "Item2": "DECODÉ — Fashion & Creative Direction"
     },
     {
-      "Item1": "/images/landing-showcase/decodeagency.webp",
-      "Item2": "Decode Studio — Creative Agency"
+      "Item1": "/images/landing-showcase/decodeeestudiooo.webp",
+      "Item2": "decodestudio — Selected Works"
     },
     {
       "Item1": "/images/landing-showcase/decode-construction.webp",
@@ -286,8 +286,8 @@
       "Item2": "FloraCo."
     },
     {
-      "Item1": "/images/landing-showcase/dcdhotel.webp",
-      "Item2": "DcdHotel"
+      "Item1": "/images/landing-showcase/photostudio-live.webp",
+      "Item2": "Decode Studio — Photography"
     },
     {
       "Item1": "/images/landing-showcase/dcode-rust.webp",
