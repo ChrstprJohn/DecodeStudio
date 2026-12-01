@@ -24,6 +24,7 @@
   </Target>
 
   <ItemGroup>
+    <Content Update="Content/public-portfolio.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!-- Include generated CSS even when it does not exist at project evaluation. -->
     <Content Remove="wwwroot/css/site.css" />
     <Content Include="wwwroot/css/site.css" CopyToPublishDirectory="PreserveNewest" />

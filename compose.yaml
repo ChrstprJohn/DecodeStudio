@@ -10,7 +10,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       AllowedHosts: ${DECODESTUDIO_HOST:-chrbuilds.dev}
       ReverseProxy__KnownProxy: ${DECODESTUDIO_PROXY_IP:?Set the Caddy IP on app_network}
-      ConnectionStrings__Portfolio: ${ConnectionStrings__Portfolio:?Set the portfolio SQL connection string}
+      ConnectionStrings__Portfolio: ${ConnectionStrings__Portfolio:-}
     networks:
       - database
       - app_network

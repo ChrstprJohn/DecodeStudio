@@ -11,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 DatabaseConfiguration.AddDatabase(builder.Services, builder.Configuration);
 builder.Services.AddScoped<HomeService>();
+builder.Services.AddSingleton<PublicPortfolioSnapshot>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<AccountCookieEvents>();
@@ -51,6 +52,18 @@ if (!string.IsNullOrWhiteSpace(knownProxy))
 }
 
 var app = builder.Build();
+var publicSnapshot = app.Services.GetRequiredService<PublicPortfolioSnapshot>();
+
+if (args.Contains("--refresh-public-snapshot"))
+{
+    if (!publicSnapshot.CanRefresh)
+        throw new InvalidOperationException("Clear PublicPortfolio:StaticPath and configure PublicPortfolio:SnapshotPath before exporting.");
+
+    await using var scope = app.Services.CreateAsyncScope();
+    var portfolio = await publicSnapshot.GetAsync(scope.ServiceProvider.GetRequiredService<HomeService>(), refresh: true);
+    Console.WriteLine($"Saved public portfolio with {portfolio.Projects.Count} published projects.");
+    return;
+}
 
 if (!string.IsNullOrWhiteSpace(knownProxy))
 {
@@ -70,6 +83,29 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+if (publicSnapshot.CanRefresh)
+{
+    app.Use(async (context, next) =>
+    {
+        await next(context);
+
+        if (!HttpMethods.IsPost(context.Request.Method) ||
+            context.Response.StatusCode is not (302 or 303) ||
+            !context.User.IsInRole("Admin"))
+            return;
+
+        try
+        {
+            await publicSnapshot.GetAsync(context.RequestServices.GetRequiredService<HomeService>(), refresh: true);
+        }
+        catch (Exception exception) when (exception is Microsoft.Data.SqlClient.SqlException
+            or IOException or UnauthorizedAccessException)
+        {
+            app.Logger.LogWarning(exception, "Could not refresh the saved public portfolio after an admin request.");
+        }
+    });
+}
 
 app.MapStaticAssets().AllowAnonymous();
 

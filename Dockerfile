@@ -13,6 +13,7 @@ RUN dotnet publish MyPortfolio.csproj -c Release -o /out --no-restore /p:UseAppH
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080
+ENV PublicPortfolio__SnapshotPath=/home/app/.aspnet/DataProtection-Keys/public-portfolio/portfolio.json
 COPY --from=build /out/ ./
 RUN mkdir -p /app/wwwroot/uploads/images /home/app/.aspnet/DataProtection-Keys \
     && chown -R app:app /app/wwwroot/uploads /home/app/.aspnet

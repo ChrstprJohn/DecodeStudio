@@ -51,7 +51,11 @@ Use complete Tailwind class names so the compiler can detect them.
 - Project-local `dotnet-ef` tool for future migrations.
 - Tailwind CSS and CLI as build-only npm dependencies.
 
-The home page reads SiteContent row 1 from portfolio through EF Core. The local connection is configured in .NET User Secrets. See docs/development.md for setup on another machine. No content is inserted automatically. The portfolio is public. Open /admin directly to sign in with your existing admin account and edit content. See [admin sign-in](docs/authentication.md).
+## Public showcase and admin
+
+The public home page serves the checked-in [portfolio snapshot](MyPortfolio/Content/public-portfolio.json) without querying SQL. Edit its project URLs and replace the matching WebP images in [landing-showcase](MyPortfolio/wwwroot/images/landing-showcase/) when publishing a showcase update. Keep each image at 1200 × 830 and update its path in both `Projects` and `HeroPreviews` when the filename changes. Deploy the public branch changes through `main` to refresh `chrbuilds.dev`.
+
+Admin sign-in and edits still use the `portfolio` SQL database. Open `/admin` directly with your existing admin account. Configure the local connection with .NET User Secrets if you need the admin tools. While the checked-in snapshot is active, admin edits do not change the public showcase. See [local database setup](docs/development.md) and [admin sign-in](docs/authentication.md).
 
 Bootstrap, jQuery, and the demo Privacy page have been removed. Forms should use
 server-side validation; jQuery client validation is no longer included.

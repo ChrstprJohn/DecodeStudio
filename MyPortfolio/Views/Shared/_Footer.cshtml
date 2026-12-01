@@ -1,6 +1,9 @@
 @inject MyPortfolio.Services.SocialLinkService SocialLinkService
+@inject MyPortfolio.Services.PublicPortfolioSnapshot Snapshot
 @{
-    var configuredLinks = ViewData.Model is HomeViewModel home ? home.SocialLinks : await SocialLinkService.GetAllAsync();
+    var configuredLinks = ViewData.Model is HomeViewModel home ? home.SocialLinks
+        : Snapshot.Enabled ? (await Snapshot.ReadAsync())?.SocialLinks ?? []
+        : ViewData.Model is ErrorViewModel ? [] : await SocialLinkService.GetAllAsync();
     var socialLinks = configuredLinks
         .Where(link => Uri.TryCreate(link.Url, UriKind.Absolute, out var url) &&
             (url.Scheme == Uri.UriSchemeHttps || url.Scheme == Uri.UriSchemeHttp))

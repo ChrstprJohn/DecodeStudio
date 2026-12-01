@@ -4,12 +4,14 @@ using MyPortfolio.Services;
 
 namespace MyPortfolio.Controllers;
 
-public class FaviconController(SiteContentService siteContent) : Controller
+public class FaviconController(SiteContentService siteContent, PublicPortfolioSnapshot snapshot) : Controller
 {
     [HttpGet("/favicon"), HttpGet("/favicon.ico"), AllowAnonymous, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Index()
     {
-        var path = await siteContent.GetFaviconPathAsync();
+        var path = snapshot.Enabled
+            ? (await snapshot.ReadAsync())?.Content?.FaviconPath
+            : await siteContent.GetFaviconPathAsync();
         return LocalRedirect(path ?? Url.Content("~/favicon.png"));
     }
 }

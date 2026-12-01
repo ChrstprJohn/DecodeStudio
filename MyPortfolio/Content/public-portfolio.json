@@ -1,0 +1,478 @@
+{
+  "StudioName": "Decode Studio",
+  "HeroTitle": "Websites built for growth.",
+  "HeroDescription": "We design and build websites for growing businesses. Building custom solutions built around your goals.",
+  "Content": {
+    "Id": 1,
+    "StudioName": "Decode Studio",
+    "Tagline": "Design. Code. Deploy.",
+    "HeroTitle": "Websites built for growth.",
+    "HeroDescription": "We design and build websites for growing businesses. Building custom solutions built around your goals.",
+    "AboutTitle": "Delivering web applications tailored to your business.",
+    "AboutDescription": "Decode Studio brings together design, development, and deployment in one place. We start by understanding your business, organizing the content, and building a website that is easy to use and maintain.\r\n\r\nWe craft responsive, custom websites tailored to help your brand stand out and grow. From initial concept to final launch, we focus on delivering intuitive user experiences and effortless management.",
+    "ContactEmail": "dcd.inc.mail@gmail.com",
+    "ContactPhone": "0969 360 7854",
+    "ContactBackgroundImagePath": null,
+    "FaviconPath": null
+  },
+  "Projects": [
+    {
+      "Id": 3001,
+      "Title": "Arch — Architecture & Interiors",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/archi-tau.webp",
+      "WebsiteUrl": "https://archi-tau.chrbuilds.dev/",
+      "SortOrder": 1,
+      "IsPublished": true
+    },
+    {
+      "Id": 3002,
+      "Title": "Brew Day Coffee",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/brewday-delta.webp",
+      "WebsiteUrl": "https://brewday-delta.chrbuilds.dev/",
+      "SortOrder": 2,
+      "IsPublished": true
+    },
+    {
+      "Id": 3003,
+      "Title": "Decode — Interior Design",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/dcd-arch-studio.webp",
+      "WebsiteUrl": "https://dcd-arch-studio.chrbuilds.dev/",
+      "SortOrder": 3,
+      "IsPublished": true
+    },
+    {
+      "Id": 3004,
+      "Title": "DcdHotel",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/dcdhotel.webp",
+      "WebsiteUrl": "https://dcdhotel.chrbuilds.dev/",
+      "SortOrder": 4,
+      "IsPublished": true
+    },
+    {
+      "Id": 3005,
+      "Title": "dcdonut",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/dcdonut.webp",
+      "WebsiteUrl": "https://dcdonut.chrbuilds.dev/",
+      "SortOrder": 5,
+      "IsPublished": true
+    },
+    {
+      "Id": 3006,
+      "Title": "Decode — AI Workspace",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/dcode-rust.webp",
+      "WebsiteUrl": "https://dcode-rust.chrbuilds.dev/",
+      "SortOrder": 6,
+      "IsPublished": true
+    },
+    {
+      "Id": 3007,
+      "Title": "Dconstruct",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/dconstruct.webp",
+      "WebsiteUrl": "https://dconstruct.chrbuilds.dev/",
+      "SortOrder": 7,
+      "IsPublished": true
+    },
+    {
+      "Id": 3008,
+      "Title": "DCRAFTS Furniture",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/dcrafts.webp",
+      "WebsiteUrl": "https://dcrafts.chrbuilds.dev/",
+      "SortOrder": 8,
+      "IsPublished": true
+    },
+    {
+      "Id": 3009,
+      "Title": "Decõ — Specialty Coffee",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/deco-weld.webp",
+      "WebsiteUrl": "https://deco-weld.chrbuilds.dev/",
+      "SortOrder": 9,
+      "IsPublished": true
+    },
+    {
+      "Id": 3010,
+      "Title": "DECODÉ — Fashion & Creative Direction",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/decode-fashioown.webp",
+      "WebsiteUrl": "https://decode-fashioown.chrbuilds.dev/",
+      "SortOrder": 10,
+      "IsPublished": true
+    },
+    {
+      "Id": 3011,
+      "Title": "Decode Studio — Creative Agency",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/decodeagency.webp",
+      "WebsiteUrl": "https://decodeagency.chrbuilds.dev/",
+      "SortOrder": 11,
+      "IsPublished": true
+    },
+    {
+      "Id": 3012,
+      "Title": "Decode — Quality Construction",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/decode-construction.webp",
+      "WebsiteUrl": "https://decode-construction.chrbuilds.dev/",
+      "SortOrder": 12,
+      "IsPublished": true
+    },
+    {
+      "Id": 3013,
+      "Title": "decodestudio — Selected Works",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/decodeeestudiooo.webp",
+      "WebsiteUrl": "https://decodeeestudiooo.chrbuilds.dev/",
+      "SortOrder": 13,
+      "IsPublished": true
+    },
+    {
+      "Id": 3014,
+      "Title": "Decode Studio — Product Design",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/decooddee.webp",
+      "WebsiteUrl": "https://decooddee.chrbuilds.dev/",
+      "SortOrder": 14,
+      "IsPublished": true
+    },
+    {
+      "Id": 3015,
+      "Title": "FloraCo.",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/floraco.webp",
+      "WebsiteUrl": "https://floraco.chrbuilds.dev/",
+      "SortOrder": 15,
+      "IsPublished": true
+    },
+    {
+      "Id": 3016,
+      "Title": "Decode Studio — Photography",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/photostudio-live.webp",
+      "WebsiteUrl": "https://photostudio-live.chrbuilds.dev/",
+      "SortOrder": 16,
+      "IsPublished": true
+    },
+    {
+      "Id": 3017,
+      "Title": "Decode — Web Design & Development",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/robotics-delta-three.webp",
+      "WebsiteUrl": "https://robotics-delta-three.chrbuilds.dev/",
+      "SortOrder": 17,
+      "IsPublished": true
+    },
+    {
+      "Id": 3018,
+      "Title": "BrandQR",
+      "Description": "",
+      "ImagePath": "/images/landing-showcase/brandqr-self.webp",
+      "WebsiteUrl": "https://brandqr.chrbuilds.dev/",
+      "SortOrder": 18,
+      "IsPublished": true
+    },
+    {
+      "Id": 2012,
+      "Title": "SchedSnap",
+      "Description": "A scheduling website built by Decode Studio.",
+      "ImagePath": "/images/projects/schedsnap.jpg",
+      "WebsiteUrl": "https://schedsnap.chrbuilds.dev/",
+      "SortOrder": 19,
+      "IsPublished": true
+    },
+    {
+      "Id": 2013,
+      "Title": "Samson Dental Center",
+      "Description": "Dental clinic website.",
+      "ImagePath": "/images/projects/samson-dental.jpg",
+      "WebsiteUrl": "https://samsondentalcenter-website.chrbuilds.dev/",
+      "SortOrder": 20,
+      "IsPublished": true
+    },
+    {
+      "Id": 2014,
+      "Title": "CosmicGaze",
+      "Description": "Interactive astronomy website.",
+      "ImagePath": "/images/projects/cosmicgaze.jpg",
+      "WebsiteUrl": "https://cosmicgaze.chrbuilds.dev/",
+      "SortOrder": 21,
+      "IsPublished": true
+    },
+    {
+      "Id": 2015,
+      "Title": "SignWise",
+      "Description": "Document review website.",
+      "ImagePath": "/images/projects/signwisely.jpg",
+      "WebsiteUrl": "https://signwisely.vercel.app/",
+      "SortOrder": 22,
+      "IsPublished": true
+    },
+    {
+      "Id": 2016,
+      "Title": "PixelPlaza",
+      "Description": "A shared pixel-art plaza where visitors pick a character, explore, and chat.",
+      "ImagePath": "/images/projects/pixelplaza.jpg",
+      "WebsiteUrl": "https://pixelplaza-live.vercel.app/",
+      "SortOrder": 23,
+      "IsPublished": true
+    }
+  ],
+  "HeroPreviews": [
+    {
+      "Item1": "/images/landing-showcase/archi-tau.webp",
+      "Item2": "Arch — Architecture & Interiors"
+    },
+    {
+      "Item1": "/images/landing-showcase/brewday-delta.webp",
+      "Item2": "Brew Day Coffee"
+    },
+    {
+      "Item1": "/images/landing-showcase/dcd-arch-studio.webp",
+      "Item2": "Decode — Interior Design"
+    },
+    {
+      "Item1": "/images/landing-showcase/dcdhotel.webp",
+      "Item2": "DcdHotel"
+    },
+    {
+      "Item1": "/images/landing-showcase/dcdonut.webp",
+      "Item2": "dcdonut"
+    },
+    {
+      "Item1": "/images/landing-showcase/dcode-rust.webp",
+      "Item2": "Decode — AI Workspace"
+    },
+    {
+      "Item1": "/images/landing-showcase/dconstruct.webp",
+      "Item2": "Dconstruct"
+    },
+    {
+      "Item1": "/images/landing-showcase/dcrafts.webp",
+      "Item2": "DCRAFTS Furniture"
+    },
+    {
+      "Item1": "/images/landing-showcase/deco-weld.webp",
+      "Item2": "Decõ — Specialty Coffee"
+    },
+    {
+      "Item1": "/images/landing-showcase/decode-fashioown.webp",
+      "Item2": "DECODÉ — Fashion & Creative Direction"
+    },
+    {
+      "Item1": "/images/landing-showcase/decodeagency.webp",
+      "Item2": "Decode Studio — Creative Agency"
+    },
+    {
+      "Item1": "/images/landing-showcase/decode-construction.webp",
+      "Item2": "DECODÉ — Fashion & Creative Direction"
+    },
+    {
+      "Item1": "/images/landing-showcase/decodeeestudiooo.webp",
+      "Item2": "decodestudio — Selected Works"
+    },
+    {
+      "Item1": "/images/landing-showcase/decooddee.webp",
+      "Item2": "Decode Studio — Product Design"
+    },
+    {
+      "Item1": "/images/landing-showcase/floraco.webp",
+      "Item2": "FloraCo."
+    },
+    {
+      "Item1": "/images/landing-showcase/photostudio-live.webp",
+      "Item2": "Decode Studio — Photography"
+    },
+    {
+      "Item1": "/images/landing-showcase/robotics-delta-three.webp",
+      "Item2": "Decode — Web Design & Development"
+    },
+    {
+      "Item1": "/images/landing-showcase/brandqr-self.webp",
+      "Item2": "BrandQR"
+    },
+    {
+      "Item1": "/images/projects/schedsnap.jpg",
+      "Item2": "SchedSnap"
+    },
+    {
+      "Item1": "/images/projects/samson-dental.jpg",
+      "Item2": "Samson Dental Center"
+    },
+    {
+      "Item1": "/images/projects/cosmicgaze.jpg",
+      "Item2": "CosmicGaze"
+    },
+    {
+      "Item1": "/images/projects/signwisely.jpg",
+      "Item2": "SignWise"
+    },
+    {
+      "Item1": "/images/projects/pixelplaza.jpg",
+      "Item2": "PixelPlaza"
+    }
+  ],
+  "Services": [
+    {
+      "Id": 7,
+      "Title": "Web Design",
+      "Description": "Clear layouts, thoughtful typography, and responsive page designs tailored to your business.",
+      "ImagePath": "/images/services/web-design.webp",
+      "SortOrder": 1,
+      "IsPublished": true
+    },
+    {
+      "Id": 8,
+      "Title": "Web Development",
+      "Description": "Maintainable websites built around your content, workflows, and customer needs.",
+      "ImagePath": "/images/services/web-development.webp",
+      "SortOrder": 2,
+      "IsPublished": true
+    },
+    {
+      "Id": 9,
+      "Title": "Landing Pages",
+      "Description": "Focused campaign pages that explain an offer and guide visitors toward one clear action.",
+      "ImagePath": "/images/services/landing-pages.webp",
+      "SortOrder": 3,
+      "IsPublished": true
+    },
+    {
+      "Id": 10,
+      "Title": "Responsive Design",
+      "Description": "Layouts that adapt to desktop, tablet, and phone, keeping content readable and navigation easy to use at every size.",
+      "ImagePath": "/images/services/responsive-design.webp",
+      "SortOrder": 4,
+      "IsPublished": true
+    },
+    {
+      "Id": 11,
+      "Title": "Website Redesign",
+      "Description": "A fresh structure and visual direction for websites that have outgrown their original design.",
+      "ImagePath": "/images/services/website-redesign.webp",
+      "SortOrder": 5,
+      "IsPublished": true
+    },
+    {
+      "Id": 12,
+      "Title": "Deployment and Hosting",
+      "Description": "Help preparing and publishing your website, including domain and hosting configuration.",
+      "ImagePath": "/images/services/deployment.webp",
+      "SortOrder": 6,
+      "IsPublished": true
+    },
+    {
+      "Id": 13,
+      "Title": "Performance Optimization",
+      "Description": "Practical improvements to loading speed, image delivery, and mobile usability.",
+      "ImagePath": "/images/services/performance.webp",
+      "SortOrder": 7,
+      "IsPublished": true
+    },
+    {
+      "Id": 14,
+      "Title": "Website Maintenance",
+      "Description": "Ongoing content updates, small improvements, and support to keep your website useful.",
+      "ImagePath": "/images/services/maintenance.webp",
+      "SortOrder": 8,
+      "IsPublished": true
+    },
+    {
+      "Id": 1017,
+      "Title": "SEO Setup",
+      "Description": "Page titles, search descriptions, and sitemap setup to help search engines understand your website.",
+      "ImagePath": "/images/services/seo-setup.webp",
+      "SortOrder": 9,
+      "IsPublished": true
+    }
+  ],
+  "TeamMembers": [
+    {
+      "Id": 6,
+      "FirstName": "Christopher John",
+      "MiddleName": "O.",
+      "LastName": "Picardo",
+      "RoleTitle": "Backend Developer",
+      "Bio": "Connects brand strategy with the studio's creative direction. Fictional team member for layout testing.",
+      "PhotoPath": "/images/portfolio-team/e4bcfab4c17148b1b521f5e3712a0ae0.jpg",
+      "SortOrder": 1,
+      "IsPublished": true
+    },
+    {
+      "Id": 7,
+      "FirstName": "Sam Leonard",
+      "MiddleName": null,
+      "LastName": "Barber",
+      "RoleTitle": "UI/UX Designer",
+      "Bio": "Shapes user journeys and clear, approachable interfaces. Fictional team member for layout testing.",
+      "PhotoPath": "/images/portfolio-team/f7f567e4f940427ea2501a27fb11ab17.jpg",
+      "SortOrder": 2,
+      "IsPublished": true
+    },
+    {
+      "Id": 8,
+      "FirstName": "Marc Kevin",
+      "MiddleName": null,
+      "LastName": "Del Mundo",
+      "RoleTitle": "Frontend Developer",
+      "Bio": "Builds responsive layouts and accessible browser interactions. Fictional team member for layout testing.",
+      "PhotoPath": "/images/portfolio-team/d111ce81150d40bf8528a6fbf03bfe22.jpg",
+      "SortOrder": 3,
+      "IsPublished": true
+    },
+    {
+      "Id": 9,
+      "FirstName": "Arlan Martin",
+      "MiddleName": null,
+      "LastName": "Jalop",
+      "RoleTitle": "Backend Developer",
+      "Bio": "Works on data, application logic, and reliable integrations. Fictional team member for layout testing.",
+      "PhotoPath": "/images/portfolio-team/faab28a441534dec8ec01923101ed87f.jpg",
+      "SortOrder": 4,
+      "IsPublished": true
+    }
+  ],
+  "SocialLinks": [
+    {
+      "Id": 6,
+      "Label": "GitHub",
+      "Url": "https://example.com/#github",
+      "SortOrder": 1,
+      "CustomIconSvg": null
+    },
+    {
+      "Id": 7,
+      "Label": "LinkedIn",
+      "Url": "https://example.com/#linkedin",
+      "SortOrder": 2,
+      "CustomIconSvg": null
+    },
+    {
+      "Id": 8,
+      "Label": "Instagram",
+      "Url": "https://example.com/#instagram",
+      "SortOrder": 3,
+      "CustomIconSvg": null
+    },
+    {
+      "Id": 9,
+      "Label": "Facebook",
+      "Url": "https://example.com/#facebook",
+      "SortOrder": 4,
+      "CustomIconSvg": null
+    },
+    {
+      "Id": 12,
+      "Label": "YouTube",
+      "Url": "https://example.com/#youtube",
+      "SortOrder": 7,
+      "CustomIconSvg": null
+    }
+  ]
+}
