@@ -44,11 +44,11 @@
       "IsPublished": true
     },
     {
-      "Id": 3004,
-      "Title": "DcdHotel",
+      "Id": 3009,
+      "Title": "Decõ — Specialty Coffee",
       "Description": "",
-      "ImagePath": "/images/landing-showcase/dcdhotel.webp",
-      "WebsiteUrl": "https://dcdhotel.chrbuilds.dev/",
+      "ImagePath": "/images/landing-showcase/deco-weld.webp",
+      "WebsiteUrl": "https://deco-weld.chrbuilds.dev/",
       "SortOrder": 4,
       "IsPublished": true
     },
@@ -89,11 +89,11 @@
       "IsPublished": true
     },
     {
-      "Id": 3009,
-      "Title": "Decõ — Specialty Coffee",
+      "Id": 3004,
+      "Title": "DcdHotel",
       "Description": "",
-      "ImagePath": "/images/landing-showcase/deco-weld.webp",
-      "WebsiteUrl": "https://deco-weld.chrbuilds.dev/",
+      "ImagePath": "/images/landing-showcase/dcdhotel.webp",
+      "WebsiteUrl": "https://dcdhotel.chrbuilds.dev/",
       "SortOrder": 9,
       "IsPublished": true
     },
@@ -238,8 +238,8 @@
       "Item2": "Decode — Interior Design"
     },
     {
-      "Item1": "/images/landing-showcase/dcdhotel.webp",
-      "Item2": "DcdHotel"
+      "Item1": "/images/landing-showcase/deco-weld.webp",
+      "Item2": "Decõ — Specialty Coffee"
     },
     {
       "Item1": "/images/landing-showcase/dcdonut.webp",
@@ -258,8 +258,8 @@
       "Item2": "DCRAFTS Furniture"
     },
     {
-      "Item1": "/images/landing-showcase/deco-weld.webp",
-      "Item2": "Decõ — Specialty Coffee"
+      "Item1": "/images/landing-showcase/dcdhotel.webp",
+      "Item2": "DcdHotel"
     },
     {
       "Item1": "/images/landing-showcase/decode-fashioown.webp",

@@ -148,21 +148,50 @@ if (mobileMenu) {
 }
 // Keep the glass navigation readable over the dark landing sections.
 const floatingHeader = document.querySelector('.home-header');
-if (floatingHeader?.classList) {
+const studioHero = document.querySelector('.studio-hero');
+if (floatingHeader && studioHero) {
+    const root = document.documentElement;
     const sections = ['services', 'footer'].map(id => document.getElementById(id)).filter(Boolean);
     let scheduled = false;
+    let scrollbarTimer;
+
+    function showScrollbar() {
+        root.classList.remove('scrollbar-idle');
+        clearTimeout(scrollbarTimer);
+        scrollbarTimer = setTimeout(() => root.classList.add('scrollbar-idle'), 800);
+    }
+
+    function updateHeroZoom() {
+        // Chrome reports outerWidth before page zoom. Comparing widths avoids using display pixel density.
+        const widthRatio = window.innerWidth / window.outerWidth;
+        const compensation = window.outerWidth >= 1200 && widthRatio > 1.02
+            ? Math.min(widthRatio, 4)
+            : 1;
+        root.style.setProperty('--hero-zoom-compensation', compensation);
+        updateHeaderContrast();
+    }
+
     function updateHeaderContrast() {
         scheduled = false;
+        const heroBounds = studioHero.getBoundingClientRect();
+        floatingHeader.classList.toggle('is-over-hero', heroBounds.top <= 0 && heroBounds.bottom > 0);
+        const headerBounds = floatingHeader.getBoundingClientRect();
         const overDark = sections.some(section => {
             const rect = section.getBoundingClientRect();
             const darkBottom = section.id === 'services' ? rect.top + rect.height * .55 : rect.bottom;
-            return rect.top < 82 && darkBottom > 20;
+            return rect.top < headerBounds.bottom && darkBottom > headerBounds.top;
         });
         floatingHeader.classList.toggle('is-over-dark', overDark);
     }
     window.addEventListener('scroll', () => {
+        showScrollbar();
         if (!scheduled) { scheduled = true; requestAnimationFrame(updateHeaderContrast); }
     }, { passive: true });
-    window.addEventListener('resize', updateHeaderContrast);
-    updateHeaderContrast();
+    root.addEventListener('pointermove', event => {
+        root.classList.toggle('scrollbar-at-edge', event.pointerType === 'mouse' && event.clientX >= root.clientWidth - 10);
+    }, { passive: true });
+    root.addEventListener('pointerleave', () => root.classList.remove('scrollbar-at-edge'));
+    window.addEventListener('resize', updateHeroZoom);
+    showScrollbar();
+    updateHeroZoom();
 }
