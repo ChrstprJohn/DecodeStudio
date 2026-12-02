@@ -37,10 +37,7 @@
 .contact-collage { --tile-gap: clamp(5px, .65vw, 10px); position: absolute; z-index: -2; top: 50%; left: 50%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: center; gap: var(--tile-gap); width: max(165%, 1450px); transform: translate(-50%, -50%) rotate(45deg); }
 .contact-collage-column { display: grid; gap: var(--tile-gap); }
 .contact-collage-column:nth-child(even) { transform: translateY(3%); }
-.contact-collage img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.contact-collage-column:nth-child(odd) img:nth-child(3n + 1),
-.contact-collage-column:nth-child(even) img:nth-child(3n + 2) { aspect-ratio: 5 / 4; }
-.contact-collage-column:nth-child(3n) img:nth-child(even) { aspect-ratio: 4 / 3; }
+.contact-collage img { display: block; width: 100%; aspect-ratio: 480 / 332; object-fit: contain; }
 .contact-upload-preview { position: relative; isolation: isolate; overflow: hidden; }
 .contact-upload-preview .contact-collage { --tile-gap: 3px; width: 165%; }
 .contact-upload-preview:has(.contact-collage)::after { content: none; }
