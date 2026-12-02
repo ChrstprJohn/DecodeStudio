@@ -12,6 +12,6 @@ public class FaviconController(SiteContentService siteContent, PublicPortfolioSn
         var path = snapshot.Enabled
             ? (await snapshot.ReadAsync())?.Content?.FaviconPath
             : await siteContent.GetFaviconPathAsync();
-        return LocalRedirect(path ?? Url.Content("~/favicon.png"));
+        return LocalRedirect(path ?? Url.Content("~/favicon.png?v=decode"));
     }
 }

@@ -20,12 +20,27 @@
     <link rel="icon" href="~/favicon" />
     @if (heroHeader)
     {
+        const string homepageUrl = "https://chrbuilds.dev/";
+        const string shareImageUrl = homepageUrl + "images/decode-studio-share.jpg";
+        const string shareDescription = "Decode Studio designs, builds, and deploys websites for growing businesses.";
+        const string shareImageAlt = "Decode Studio — Websites built for growth, with four website previews";
+        <meta name="description" content="@shareDescription" />
+        <link rel="canonical" href="@homepageUrl" />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="@studioName" />
         <meta property="og:title" content="@studioName" />
-        <link rel="canonical" href="https://chrbuilds.dev/" />
-        <meta property="og:url" content="https://chrbuilds.dev/" />
-        <meta property="og:image" content="@(Context.Request.Scheme + "://" + Context.Request.Host + Url.Content("~/favicon.png"))" />
-        <meta property="og:image:alt" content="decide." />
+        <meta property="og:description" content="@shareDescription" />
+        <meta property="og:url" content="@homepageUrl" />
+        <meta property="og:image" content="@shareImageUrl" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="@shareImageAlt" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="@studioName" />
+        <meta name="twitter:description" content="@shareDescription" />
+        <meta name="twitter:image" content="@shareImageUrl" />
+        <meta name="twitter:image:alt" content="@shareImageAlt" />
     }
     else
     {
