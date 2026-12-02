@@ -56,7 +56,7 @@
 // Service cards always have a static image. Fetch the animation only in view.
 (() => {
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    const images = document.querySelectorAll('[data-service-animation]');
+    const images = document.querySelectorAll('[data-service-animation]:not([data-service-animation=""])');
     const animations = new Map();
     const observer = new IntersectionObserver(entries => {
         for (const { target: image, isIntersecting } of entries) {
