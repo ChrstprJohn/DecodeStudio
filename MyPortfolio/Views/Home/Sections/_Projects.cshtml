@@ -14,7 +14,9 @@
                 var destination = isSample ? project.ImagePath : project.WebsiteUrl;
                 var action = isSample ? "View preview of" : "Visit";
                 <a href="@destination" target="_blank" rel="noopener" class="showcase-project" aria-label="@action @project.Title (opens in a new tab)">
-                    <img src="@project.ImagePath" alt="@project.Title preview" loading="lazy" asp-append-version="true" />
+                    <img src="@project.ImagePath" responsive-preview preview-full-width="@(project.ImagePath.EndsWith("/cosmicgaze.jpg", StringComparison.Ordinal) ? 1333 : 1200)"
+                         sizes="(max-width: 1199px) 50vw, (max-width: 1519px) 31vw, 480px"
+                         alt="@project.Title preview" loading="lazy" decoding="async" asp-append-version="true" />
                     <span>@project.Title.Replace(" (Demo)", "") <span aria-hidden="true">↗</span></span>
                 </a>
             }

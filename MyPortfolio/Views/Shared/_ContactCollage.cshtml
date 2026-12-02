@@ -25,7 +25,8 @@
                 @for (var row = 0; row < 7; row++)
                 {
                     var tile = (row * 7 + column) % tiles.Count;
-                    <img src="@tiles[tile].Item1" alt="" loading="lazy" decoding="async" asp-append-version="true" />
+                    <img src="@tiles[tile].Item1" responsive-preview sizes="(max-width: 900px) 210px, 22vw"
+                         alt="" loading="lazy" decoding="async" asp-append-version="true" />
                 }
             </span>
         }

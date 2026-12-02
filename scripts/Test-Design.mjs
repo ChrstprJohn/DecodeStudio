@@ -3,9 +3,17 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const events = {};
+const connection = {
+    effectiveType: '4g', downlink: 10, saveData: false,
+    addEventListener(name, handler) { events.connection = handler; }
+};
+const deferredTile = { dataset: { gallerySrc: '/preview.webp', gallerySrcset: '/preview-small.webp 360w' } };
 const track = {
     children: Array(16),
     firstElementChild: { getBoundingClientRect() { return { height: 200 }; } },
+    parentElement: {},
+    classList: { toggle() {} },
+    querySelectorAll() { return deferredTile.dataset.gallerySrc ? [deferredTile] : []; },
     addEventListener(name, handler) { events['track-' + name] = handler; }
 };
 const gallery = {
@@ -43,25 +51,8 @@ const document = {
 let stopped = false;
 let progress = 0;
 let tweenVars;
-const entranceTargets = [];
-const entranceCalls = [];
-let customCurve;
-const CustomEase = { create(name, curve) { customCurve = curve; return name; } };
 const gsap = {
     set() {},
-    registerPlugin() {},
-    matchMedia() { return { add(query, callback) { if (!media.matches) callback(); } }; },
-    timeline() {
-        const labels = new Map();
-        return {
-            addLabel(name, at) { labels.set(name, at); return this; },
-            from(target, vars, at) {
-                entranceTargets.push(target);
-                entranceCalls.push({ target, vars, at: labels.get(at) ?? at });
-                return this;
-            }
-        };
-    },
     fromTo(target, from, to) {
     tweenVars = to;
     return {
@@ -71,12 +62,16 @@ const gsap = {
     };
 } };
 const context = vm.createContext({
-    document, gsap, CustomEase, window: { gsap, CustomEase, matchMedia(query) {
+    document, gsap, navigator: { connection }, window: { gsap, matchMedia(query) {
         return query ? { matches: query.includes('reduce'), addEventListener() {} } : media;
     } },
     IntersectionObserver: class {
-        constructor(handler) { events.intersection = handler; }
+        constructor(handler, options) {
+            events[options?.root ? 'tileIntersection' : 'intersection'] = handler;
+        }
         observe() {}
+        unobserve() {}
+        disconnect() {}
     },
     ResizeObserver: class {
         constructor(handler) { events.resize = handler; }
@@ -87,10 +82,6 @@ for (const file of ['site.js', 'hero-animation.js']) {
     if (file === 'hero-animation.js') context.window.matchMedia = () => media;
     vm.runInContext(readFileSync(new URL(`../MyPortfolio/wwwroot/js/${file}`, import.meta.url), 'utf8'), context);
 }
-assert.deepEqual(entranceTargets, ['.hero-heading', '.hero-introduction', '.home-header', '.gallery-window']);
-assert.deepEqual(entranceCalls.map(call => call.at), [0.2, 0.4, 0.4, 0.6]);
-assert.equal(entranceCalls[3].vars.duration, 1.6);
-assert.equal(customCurve, '0.2,1,1,1');
 assert.equal(tweenVars.x, 1600);
 assert.equal(tweenVars.y, -1600);
 assert.equal(tweenVars.repeat, -1);
@@ -98,6 +89,29 @@ assert.equal(stopped, false);
 assert.equal(events['track-pointerenter'], undefined);
 assert.equal(events['gallery-focusin'], undefined);
 assert.equal(tweenVars.duration, 28);
+for (const type of ['slow-2g', '2g', '3g']) {
+    connection.effectiveType = type;
+    events.connection();
+    assert.equal(stopped, true);
+    events.tileIntersection([{ target: deferredTile, isIntersecting: true }]);
+    assert.equal(deferredTile.src, undefined);
+}
+connection.effectiveType = '4g';
+connection.downlink = 1;
+events.connection();
+assert.equal(stopped, true);
+connection.downlink = 10;
+connection.saveData = true;
+events.connection();
+assert.equal(stopped, true);
+connection.saveData = false;
+events.connection();
+assert.equal(stopped, false);
+events.tileIntersection([{ target: deferredTile, isIntersecting: false }]);
+assert.equal(deferredTile.src, undefined);
+events.tileIntersection([{ target: deferredTile, isIntersecting: true }]);
+assert.equal(deferredTile.src, '/preview.webp');
+assert.equal(deferredTile.srcset, '/preview-small.webp 360w');
 media.matches = true;
 events.media();
 assert.equal(stopped, true);
@@ -129,7 +143,7 @@ events.menuToggle({ preventDefault() {} });
 events.keydown({ key: 'Escape' });
 assert.equal(menu.open, false);
 assert.equal(events.focused, true);
-console.log('PASS: diagonal loop, resize continuity, continuous motion without hover pausing, entrance order, reduced motion, visibility, and mobile menu.');
+console.log('PASS: diagonal loop, resize continuity, deferred tiles, connection limits, reduced motion, visibility, and mobile menu.');
 
 // A colored image produces a real palette; unloaded images keep the CSS fallback.
 const colors = {};

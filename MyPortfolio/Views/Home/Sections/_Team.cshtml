@@ -7,7 +7,7 @@
             <article class="team-person">
                 @if (!string.IsNullOrEmpty(member.PhotoPath))
                 {
-                    <img src="@member.PhotoPath" alt="@member.FirstName @member.LastName" loading="lazy" />
+                    <img src="@member.PhotoPath" alt="@member.FirstName @member.LastName" loading="lazy" decoding="async" asp-append-version="true" />
                 }
                 <p class="team-role">@member.RoleTitle</p>
                 <h3>@member.FirstName @member.MiddleName @member.LastName</h3>

@@ -11,17 +11,25 @@ const demoPalettes = {
     '/images/projects/preview-14-ledger.jpg': ['#154d39', '#e9e3ce'],
     '/images/projects/preview-17-morrow.jpg': ['#344e79', '#e1e9fa']
 };
-// Read two prominent image colors without adding database fields just for the hero.
+// Both copies of the track share the colors sampled from each project image.
+const sampledPalettes = new Map();
 document.querySelectorAll('[data-gallery-project]').forEach(project => {
     const image = project.querySelector('img');
     const panel = project.querySelector('.gallery-palette');
-    const theme = demoPalettes[image.getAttribute('src').split('?')[0]];
-    if (theme) {
-        panel.style.setProperty('--project-color', theme[0]);
-        panel.style.setProperty('--project-accent', theme[1]);
+    const key = (image.getAttribute('src') || image.getAttribute('data-gallery-src') || '').split('?')[0];
+    function showPalette([primary, accent]) {
+        panel.style.setProperty('--project-color', primary);
+        panel.style.setProperty('--project-accent', accent);
+    }
+    if (demoPalettes[key]) {
+        showPalette(demoPalettes[key]);
         return;
     }
     function applyPalette() {
+        if (sampledPalettes.has(key)) {
+            showPalette(sampledPalettes.get(key));
+            return;
+        }
         try {
             const canvas = document.createElement('canvas');
             canvas.width = canvas.height = 40;
@@ -41,12 +49,17 @@ document.querySelectorAll('[data-gallery-project]').forEach(project => {
             const colorful = rgb => Math.max(...rgb) < 250 && Math.max(...rgb) - Math.min(...rgb) > 24;
             const primary = palette.find(colorful) || palette.find(rgb => brightness(rgb) < 120) || palette[0];
             const accent = palette.find(rgb => Math.abs(brightness(rgb) - brightness(primary)) > 60) || [238, 238, 238];
-            panel.style.setProperty('--project-color', `rgb(${primary.join(',')})`);
-            panel.style.setProperty('--project-accent', `rgb(${accent.join(',')})`);
+            const theme = [`rgb(${primary.join(',')})`, `rgb(${accent.join(',')})`];
+            sampledPalettes.set(key, theme);
+            showPalette(theme);
         } catch {
             // External images may block canvas access; retain the neutral CSS palette.
         }
     }
-    if (image.complete && image.naturalWidth) applyPalette();
-    else image.addEventListener('load', applyPalette, { once: true });
+    function schedulePalette() {
+        if (globalThis.requestIdleCallback) requestIdleCallback(applyPalette, { timeout: 1500 });
+        else applyPalette();
+    }
+    if (image.complete && image.naturalWidth) schedulePalette();
+    else image.addEventListener('load', schedulePalette, { once: true });
 });

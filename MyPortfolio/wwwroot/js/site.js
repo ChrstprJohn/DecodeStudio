@@ -1,5 +1,12 @@
+const studioConnection = globalThis.navigator?.connection;
+function studioConserveData() {
+    return studioConnection?.saveData === true ||
+        ['slow-2g', '2g', '3g'].includes(studioConnection?.effectiveType) ||
+        (studioConnection?.downlink != null && studioConnection.downlink < 1.5);
+}
+
 const studioFooter = document.querySelector('.studio-footer');
-if (studioFooter && window.gsap) {
+if (studioFooter && window.gsap && !studioConserveData()) {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', context => {
         const columns = studioFooter.querySelectorAll('.footer-columns > div');
         const word = studioFooter.querySelector('.footer-display-word');
@@ -92,7 +99,7 @@ if (mobileMenu) {
         closing = true;
         toggle.setAttribute('aria-expanded', 'false');
         animation?.kill();
-        if (!home || !window.gsap || reducedMotion.matches) { finishClose(); return; }
+        if (!home || !window.gsap || reducedMotion.matches || studioConserveData()) { finishClose(); return; }
         animation = gsap.timeline({ onComplete: finishClose })
             .set(wipes, { opacity: 0 }, 0)
             .to(labels, { x: -16, opacity: 0, duration: .24, stagger: .022, ease: 'power2.in' }, 0)
@@ -109,7 +116,7 @@ if (mobileMenu) {
         toggle.setAttribute('aria-expanded', 'true');
         document.querySelector('main').inert = true;
         document.querySelector('footer').inert = true;
-        if (!home || !window.gsap || reducedMotion.matches) return;
+        if (!home || !window.gsap || reducedMotion.matches || studioConserveData()) return;
         const stagger = .09;
         const wipeStart = .49;
         const wipeIn = .21;
@@ -154,6 +161,12 @@ if (floatingHeader && studioHero) {
     const sections = ['services', 'footer'].map(id => document.getElementById(id)).filter(Boolean);
     let scheduled = false;
     let scrollbarTimer;
+
+    function updateConnectionStyles() {
+        root.classList.toggle('connection-limited', studioConserveData());
+    }
+    studioConnection?.addEventListener('change', updateConnectionStyles);
+    updateConnectionStyles();
 
     function showScrollbar() {
         root.classList.remove('scrollbar-idle');

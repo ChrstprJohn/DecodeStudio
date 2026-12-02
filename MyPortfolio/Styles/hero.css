@@ -10,7 +10,8 @@
 .home-header.is-over-dark { background: #eeeeeeaa; }
 .studio-hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(560px, 100svh); display: flex; flex-direction: column; background: #eee; }
 .gallery-window { --tile: calc(100svh / 4.7); --preview-ratio: 2; position: absolute; inset: 0; overflow: hidden; }
-.gallery-track { position: absolute; left: calc(50% + var(--tile) * .05); top: calc(var(--tile) * -.05); will-change: transform; }
+.gallery-track { position: absolute; left: calc(50% + var(--tile) * .05); top: calc(var(--tile) * -.05); }
+.gallery-track.is-moving { will-change: transform; }
 .gallery-step { position: absolute; left: calc(var(--step) * var(--tile) * -1); top: calc(var(--step) * var(--tile)); display: grid; grid-template-columns: minmax(0, 1fr) var(--tile); grid-template-rows: minmax(0, 1fr); width: calc(var(--tile) * (1 + var(--preview-ratio))); height: var(--tile); }
 .gallery-image { display: block; width: 100%; max-width: none; height: 100%; object-fit: contain; object-position: right center; background: #eee; }
 .gallery-palette { --project-color: #3b4640; --project-accent: #dddace; position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--project-accent); background: var(--project-color); }
@@ -66,15 +67,7 @@
   .hero-heading { font-size: clamp(32px, 10vw, 48px); }
   .hero-introduction p { font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .gallery-track { will-change: auto; } }
-
-
-@media (prefers-reduced-motion: no-preference) {
-    .hero-pending .hero-heading,
-    .hero-pending .home-header,
-    .hero-pending .hero-introduction,
-    .hero-pending .gallery-window { visibility: hidden; }
-}
+.connection-limited .home-header { backdrop-filter: none; background: #eeeeeeed; }
 
 .mobile-menu-toggle, .home-header details .mobile-menu-toggle {
     display: grid;

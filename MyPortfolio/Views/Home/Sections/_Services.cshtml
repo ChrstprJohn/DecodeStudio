@@ -7,14 +7,10 @@
             {
                 var service = Model.Services[index];
                 var imagePath = DemoImagePaths.Service(service.Title, service.ImagePath);
-                var animationPath = imagePath switch
-                {
-                    "/images/services/deployment.webp" => "/images/services/deployment.gif",
-                    "/images/services/performance.webp" => "/images/services/performance.gif",
-                    "/images/services/website-redesign.webp" => "/images/services/website-redesign.gif",
-                    "/images/services/seo-setup.webp" => "/images/services/seo-setup.gif",
-                    _ => null
-                };
+                var animationPath = imagePath is "/images/services/deployment.webp" or "/images/services/performance.webp"
+                    or "/images/services/website-redesign.webp" or "/images/services/seo-setup.webp"
+                    ? imagePath.Replace(".webp", ".animated.webp", StringComparison.Ordinal)
+                    : null;
                 <article class="service-card @(index == 0 ? "service-card-featured" : "")">
                     <div class="service-copy">
                         <h3>@service.Title</h3>
@@ -24,11 +20,9 @@
                     {
                         <div class="service-visual">
                             <picture class="block h-full">
-                                @if (animationPath is not null)
-                                {
-                                    <source media="(prefers-reduced-motion: no-preference)" srcset="@animationPath" type="image/gif" />
-                                }
-                                <img src="@imagePath" asp-append-version="true" alt="" loading="lazy" />
+                                <img src="@imagePath" responsive-preview preview-full-width="1536"
+                                     sizes="(max-width: 767px) 90vw, (max-width: 1519px) 42vw, 650px"
+                                     data-service-animation="@animationPath" asp-append-version="true" alt="" loading="lazy" decoding="async" />
                             </picture>
                         </div>
                     }

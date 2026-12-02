@@ -2,6 +2,7 @@
 @{
     var projects = Model.HeroPreviews;
     var rowCount = projects.Count == 0 ? 0 : Math.Max(8, projects.Count);
+    const string tileSizes = "(max-width: 767px) 192px, (max-width: 1199px) 300px, 31vh";
 }
 <section id="hero" class="studio-hero" aria-labelledby="hero-heading" data-gallery>
     <div class="gallery-window" aria-hidden="true">
@@ -12,7 +13,15 @@
                 {
                     var project = projects[index % projects.Count];
                     <div class="gallery-step" style="--step: @(copy * rowCount + index)" data-gallery-project>
-                        <img src="@project.ImagePath" alt="" class="gallery-image" loading="eager" asp-append-version="true" />
+                        @if (copy == 0 && index < 5)
+                        {
+                            <img src="@project.ImagePath" responsive-preview sizes="@tileSizes" alt="" class="gallery-image"
+                                 loading="@(index < 2 ? null : "lazy")" fetchpriority="@(index < 2 ? "high" : "low")" decoding="async" asp-append-version="true" />
+                        }
+                        else
+                        {
+                            <img data-gallery-src="@project.ImagePath" responsive-preview sizes="@tileSizes" alt="" class="gallery-image" fetchpriority="low" decoding="async" />
+                        }
                         <div class="gallery-palette"><span>@project.Title.Replace(" (Demo)", "")</span></div>
                     </div>
                 }

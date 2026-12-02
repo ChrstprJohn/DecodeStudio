@@ -7,14 +7,6 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    @if (heroHeader)
-    {
-        <script>
-            document.documentElement.classList.add('hero-pending');
-            // Show content if the animation library fails to load.
-            setTimeout(() => document.documentElement.classList.remove('hero-pending'), 4000);
-        </script>
-    }
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - @studioName</title>
     <link rel="icon" href="~/favicon" />
@@ -46,7 +38,7 @@
     {
         <meta name="robots" content="noindex" />
     }
-    <link rel="preload" href="~/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="~/fonts/InterLatin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>

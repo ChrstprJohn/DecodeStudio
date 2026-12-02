@@ -1,32 +1,36 @@
 // GSAP controls motion only. Dimensions and placement belong in Styles/hero.css.
 (() => {
-    document.documentElement.classList.remove('hero-pending');
-    if (window.gsap) {
-        let revealEase = 'power3.out';
-        if (window.CustomEase) {
-            gsap.registerPlugin(CustomEase);
-            revealEase = CustomEase.create('studioReveal', '0.2,1,1,1');
-        }
-        gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-            gsap.timeline({ delay: 0.5, defaults: { duration: 0.8, ease: revealEase, clearProps: 'opacity,visibility,transform' } })
-                .from('.hero-heading', { autoAlpha: 0, x: -16, y: 16 }, 0.2)
-                .addLabel('intro', 0.4)
-                .from('.hero-introduction', { autoAlpha: 0, x: -16, y: 16 }, 'intro')
-                .from('.home-header', { autoAlpha: 0, y: -32 }, 'intro')
-                .from('.gallery-window', { autoAlpha: 0, duration: 1.6, ease: 'none' }, 0.6);
-        });
-    }
     const gallery = document.querySelector('[data-gallery]');
     const track = gallery?.querySelector('[data-gallery-track]');
     if (!track || !track.firstElementChild || !window.gsap) return;
 
     const rows = track.children.length / 2;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const tileLoader = new IntersectionObserver(entries => {
+        if (studioConserveData() || reducedMotion.matches || document.hidden) return;
+        for (const { target: image, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            tileLoader.unobserve(image);
+            if (image.dataset.gallerySrcset) image.srcset = image.dataset.gallerySrcset;
+            image.src = image.dataset.gallerySrc;
+            delete image.dataset.gallerySrc;
+        }
+    }, { root: track.parentElement, rootMargin: '30%' });
     let visible = true;
+    let loadingTiles = false;
     let animation;
 
     function updatePlayback() {
-        animation?.paused(reducedMotion.matches || !visible || document.hidden);
+        const moving = !reducedMotion.matches && !studioConserveData() && visible && !document.hidden;
+        animation?.paused(!moving);
+        track.classList.toggle('is-moving', moving);
+        if (moving === loadingTiles) return;
+        loadingTiles = moving;
+        if (moving) {
+            for (const image of track.querySelectorAll('[data-gallery-src]')) tileLoader.observe(image);
+        } else {
+            tileLoader.disconnect();
+        }
     }
 
     function resizeGallery() {
@@ -42,6 +46,7 @@
     }
 
     reducedMotion.addEventListener('change', updatePlayback);
+    studioConnection?.addEventListener('change', updatePlayback);
     document.addEventListener('visibilitychange', updatePlayback);
     new IntersectionObserver(entries => {
         visible = entries[0].isIntersecting;
