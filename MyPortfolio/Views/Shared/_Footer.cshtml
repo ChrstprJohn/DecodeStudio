@@ -7,7 +7,12 @@
     var socialLinks = configuredLinks
         .Where(link => Uri.TryCreate(link.Url, UriKind.Absolute, out var url) &&
             (url.Scheme == Uri.UriSchemeHttps || url.Scheme == Uri.UriSchemeHttp))
-        .ToList();
+        .ToLookup(link => string.Equals(link.Label.Trim(), "Facebook", StringComparison.OrdinalIgnoreCase));
+    var socialGroups = new[]
+    {
+        (Heading: "Social links", Links: socialLinks[false]),
+        (Heading: "Follow us", Links: socialLinks[true])
+    };
 }
 <footer id="footer" class="studio-footer">
     <div class="footer-columns">
@@ -27,14 +32,21 @@
         @if (socialLinks.Count > 0)
         {
             <div class="footer-social">
-                <h2>Social links</h2>
-                <h2>Follow us</h2>
-                <ul>
-                    @foreach (var link in socialLinks)
+                @foreach (var (heading, links) in socialGroups)
+                {
+                    if (links.Any())
                     {
-                        <li><a href="@link.Url">@link.Label</a></li>
+                        <div>
+                            <h2>@heading</h2>
+                            <ul>
+                                @foreach (var link in links)
+                                {
+                                    <li><a href="@link.Url">@link.Label</a></li>
+                                }
+                            </ul>
+                        </div>
                     }
-                </ul>
+                }
             </div>
         }
     </div>

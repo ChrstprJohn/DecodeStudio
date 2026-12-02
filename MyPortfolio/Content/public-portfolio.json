@@ -442,36 +442,22 @@
     {
       "Id": 6,
       "Label": "GitHub",
-      "Url": "https://example.com/#github",
+      "Url": "https://github.com/dcd-inc",
       "SortOrder": 1,
-      "CustomIconSvg": null
-    },
-    {
-      "Id": 7,
-      "Label": "LinkedIn",
-      "Url": "https://example.com/#linkedin",
-      "SortOrder": 2,
       "CustomIconSvg": null
     },
     {
       "Id": 8,
       "Label": "Instagram",
-      "Url": "https://example.com/#instagram",
-      "SortOrder": 3,
+      "Url": "https://www.instagram.com/dcdstudio.dev/",
+      "SortOrder": 2,
       "CustomIconSvg": null
     },
     {
       "Id": 9,
       "Label": "Facebook",
-      "Url": "https://example.com/#facebook",
-      "SortOrder": 4,
-      "CustomIconSvg": null
-    },
-    {
-      "Id": 12,
-      "Label": "YouTube",
-      "Url": "https://example.com/#youtube",
-      "SortOrder": 7,
+      "Url": "https://www.facebook.com/profile.php?id=61595626853093",
+      "SortOrder": 3,
       "CustomIconSvg": null
     }
   ]
