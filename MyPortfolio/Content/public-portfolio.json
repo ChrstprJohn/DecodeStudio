@@ -222,6 +222,15 @@
       "WebsiteUrl": "https://pixelplaza-live.vercel.app/",
       "SortOrder": 23,
       "IsPublished": true
+    },
+    {
+      "Id": 2017,
+      "Title": "When Sunday Comes Around",
+      "Description": "A cozy, hand-illustrated collection of six Sunday routine mini-games with badges to unlock.",
+      "ImagePath": "/images/landing-showcase/when-sunday-comes-around.webp",
+      "WebsiteUrl": "https://when-sunday-comes-around.vercel.app/",
+      "SortOrder": 24,
+      "IsPublished": true
     }
   ],
   "HeroPreviews": [
@@ -316,6 +325,10 @@
     {
       "Item1": "/images/projects/pixelplaza.jpg",
       "Item2": "PixelPlaza"
+    },
+    {
+      "Item1": "/images/landing-showcase/when-sunday-comes-around.webp",
+      "Item2": "When Sunday Comes Around"
     }
   ],
   "Services": [
