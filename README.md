@@ -1,17 +1,31 @@
-# MyPortfolio
+# Decode Studio — Portfolio Web Application
 
-ASP.NET Core MVC (.NET 10), Razor views, and Tailwind CSS 4.
+An ASP.NET Core MVC (.NET 10) portfolio and studio management web application styled with Tailwind CSS 4 and backed by SQL Server via Entity Framework Core and stored procedures.
 
-## Documentation
+## Prerequisites
 
-See [docs](docs/README.md) for the architecture and folder structure, development
-guide, and a dated record of completed work and pending features.
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [Node.js and npm](https://nodejs.org/)
+- SQL Server (LocalDB, SQL Server Express, Developer Edition, or Docker SQL Server)
 
-See the [branch workflow](docs/branch-workflow.md) for both variants, database sharing, and how to carry changes across.
+## Database Setup
 
-## Run locally
+1. Create the database and tables by running `scripts/database/schema.sql` in SQL Server Management Studio (SSMS) or `sqlcmd`. This creates the `portfolio_school` database and its six tables (`Users`, `SiteContent`, `Projects`, `Services`, `TeamMembers`, and `SocialLinks`).
+2. Install the application stored procedures against `portfolio_school`:
+   - `scripts/database/install-school-procedures.sql`
+   - `scripts/database/install-school-analytics.sql`
+3. Configure the SQL Server connection string from the `MyPortfolio` directory using .NET User Secrets:
 
-Requires the .NET 10 SDK and Node.js/npm.
+```powershell
+cd MyPortfolio
+dotnet user-secrets set "ConnectionStrings:Portfolio" "Server=127.0.0.1,1433;Database=portfolio_school;User Id=sa;Password=YOUR_PASSWORD;Encrypt=True;TrustServerCertificate=True;"
+```
+
+*(Alternatively, set the `ConnectionStrings__Portfolio` environment variable.)*
+
+## How to Start the App
+
+From the repository root:
 
 ```powershell
 cd MyPortfolio
@@ -21,41 +35,46 @@ dotnet tool restore
 dotnet run
 ```
 
-Open the localhost URL printed in the terminal. Stop the app with Ctrl+C.
-Normal .NET builds also compile Tailwind, including builds from Visual Studio.
+Open the URL printed in the terminal (default HTTP profile: `http://localhost:5038`, HTTPS profile: `https://localhost:7061`). Press `Ctrl+C` to stop the server.
 
-For live styling changes, run `npm run css:watch` in a second foreground terminal.
-Stop it with Ctrl+C when finished. Otherwise, restart the app to rebuild styles.
-`npm run css:build` compiles styles once without starting the app.
+### Building Styles
 
-## Structure
+`dotnet build` and `dotnet run` automatically compile Tailwind CSS (`Styles/input.css` -> `wwwroot/css/site.css`). During development, you can also run:
 
-- `Controllers/`: HTTP requests and view responses.
-- `Models/Entities/`: database entities when database work begins.
-- `Models/ViewModels/`: form inputs and page display models.
-- `Services/`: business logic when features need it.
-- `Data/`: EF Core context when the database is configured.
-- `Views/`: Razor markup and shared layout.
-- `Styles/input.css`: Tailwind entry point; scans views and browser scripts.
-- `wwwroot/css/site.css`: generated stylesheet; edit Tailwind classes instead.
-- `wwwroot/js/`: add page-specific scripts as needed, e.g. `profile/edit.js`.
+```powershell
+npm run css:build
+npm run css:watch
+```
 
-Load page scripts using `@section Scripts` in the corresponding view. Add a
-shared script to the layout only when there is shared browser behavior.
-Use complete Tailwind class names so the compiler can detect them.
+## Optional: Seed Sample Data & Admin Account
 
-## Prepared dependencies
+From the repository root (after configuring the connection string):
 
-- EF Core SQL Server provider and design tools.
-- Full Identity EF stores were removed; custom account authentication uses cookies and the standalone Microsoft password hasher.
-- Project-local `dotnet-ef` tool for future migrations.
-- Tailwind CSS and CLI as build-only npm dependencies.
+- **Populate sample portfolio content** (projects, services, team members, studio info):
+  ```powershell
+  ./scripts/Seed-SampleData.ps1
+  ```
+- **Promote a registered account to Admin**:
+  1. Register a new account through the app at `/Account/Register`.
+  2. Run:
+     ```powershell
+     ./scripts/Promote-Admin.ps1 -Email "your-account@example.com"
+     ```
+  3. Sign out and sign back in to access the Admin portal (`/Admin`).
 
-The home page reads SiteContent row 1 from portfolio through EF Core. The local connection is configured in .NET User Secrets. See docs/development.md for setup on another machine. No content is inserted automatically. Login/signup/logout are implemented; content CRUD and profile/account portals are implemented; analytics is blank and migrations are not used. Anonymous home requests redirect to /Account/Login by default. See [account documentation](docs/authentication.md).
+## Key Features
 
-Bootstrap, jQuery, and the demo Privacy page have been removed. Forms should use
-server-side validation; jQuery client validation is no longer included.
+- **Authentication & Access Control**: Cookie-based login, registration, logout, profile management, and role-based authorization (`Admin` and `User`). Unauthenticated visitors are redirected to `/Account/Login`.
+- **Portfolio Showcase**: Dynamic studio landing page displaying hero content, projects gallery, service offerings, team members, and contact/social links.
+- **Admin Management Portal**: Analytics dashboard and full CRUD management for Studio content, Projects, Service Offerings, Team Members, Social Links, and User Accounts.
 
-See [implemented portal features](docs/features.md) for routes, permissions, and CRUD tests.
+## Project Structure
 
-See [DESIGN.md](DESIGN.md) for the shared public/account/admin visual language.
+- `MyPortfolio/Controllers/` — MVC controllers for public, account, profile, and admin routes
+- `MyPortfolio/Data/` — EF Core `ApplicationDbContext` and database configuration
+- `MyPortfolio/Models/` — Entities and view models
+- `MyPortfolio/Services/` — Application and business logic services
+- `MyPortfolio/Views/` — Razor views and shared layouts
+- `MyPortfolio/Styles/` — Tailwind CSS source stylesheets
+- `MyPortfolio/wwwroot/` — Static assets, compiled CSS, client scripts, and uploaded images
+- `scripts/database/` — SQL schema and stored procedure installation scripts

@@ -77,7 +77,7 @@ function Login($client, [string]$email, [string]$pass) {
 function Capture($client, [string]$path, [string]$name) {
     $page = Page $client $path
     Assert ($page.Status -eq 200) "Could not capture $path"
-    $folder = Join-Path (Get-Location) '.taste-skill/portals'
+    $folder = Join-Path ([System.IO.Path]::GetTempPath()) 'myportfolio-portal-captures'
     [void](New-Item -ItemType Directory -Force -Path $folder)
     $html = $page.Html.Replace('href="/css/site.css', 'href="' + $BaseUrl + '/css/site.css')
     Set-Content (Join-Path $folder ($name + '.html')) $html
