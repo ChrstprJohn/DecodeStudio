@@ -69,6 +69,44 @@
 }
 .connection-limited .home-header { backdrop-filter: none; background: #eeeeeeed; }
 
+/* Studio.Design hero entrance: headline (200ms) -> header + intro/CTA (400ms) -> gallery fade (600ms). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pending .hero-heading,
+  .hero-pending .hero-introduction { opacity: 0; transform: translate(-16px, 16px); }
+  .hero-pending .home-header { opacity: 0; transform: translateY(-16px); }
+  .hero-pending .gallery-window { opacity: 0; }
+
+  .hero-entering .hero-heading {
+    transition: opacity .8s cubic-bezier(.2, 1, 1, 1) .2s, transform .8s cubic-bezier(.2, 1, 1, 1) .2s;
+  }
+  .hero-entering .home-header,
+  .hero-entering .hero-introduction {
+    transition: opacity .8s cubic-bezier(.2, 1, 1, 1) .4s, transform .8s cubic-bezier(.2, 1, 1, 1) .4s;
+  }
+  .hero-entering .gallery-window {
+    transition: opacity 1.6s linear .6s;
+  }
+
+  @media (max-width: 768px) {
+    .hero-entering .gallery-window { transition: opacity 1.6s linear .2s; }
+    .hero-entering .home-header {
+      transition: opacity .8s cubic-bezier(.2, 1, 1, 1) .4s, transform .8s cubic-bezier(.2, 1, 1, 1) .4s;
+    }
+    .hero-entering .hero-heading {
+      transition: opacity .8s cubic-bezier(.2, 1, 1, 1) .6s, transform .8s cubic-bezier(.2, 1, 1, 1) .6s;
+    }
+    .hero-entering .hero-introduction {
+      transition: opacity .8s cubic-bezier(.2, 1, 1, 1) .8s, transform .8s cubic-bezier(.2, 1, 1, 1) .8s;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-pending .hero-heading,
+    .hero-pending .hero-introduction { transform: translate(-12px, 12px); }
+    .hero-entering .gallery-window { transition: opacity 1.2s linear .2s; }
+  }
+}
+
 .mobile-menu-toggle, .home-header details .mobile-menu-toggle {
     display: grid;
     place-content: center;

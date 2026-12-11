@@ -1,5 +1,20 @@
-// GSAP controls motion only. Dimensions and placement belong in Styles/hero.css.
+// GSAP controls gallery motion; CSS transitions in Styles/hero.css handle the Studio.Design entrance.
 (() => {
+    const root = document.documentElement;
+    if (root.classList.contains('hero-pending')) {
+        if (studioConserveData() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            root.classList.remove('hero-pending');
+        } else {
+            root.classList.add('hero-entering');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    root.classList.remove('hero-pending');
+                    setTimeout(() => root.classList.remove('hero-entering'), 2300);
+                });
+            });
+        }
+    }
+
     const gallery = document.querySelector('[data-gallery]');
     const track = gallery?.querySelector('[data-gallery-track]');
     if (!track || !track.firstElementChild || !window.gsap) return;

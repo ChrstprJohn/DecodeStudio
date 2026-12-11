@@ -7,6 +7,20 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
+    @if (heroHeader)
+    {
+        <script>
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var c = navigator.connection;
+                var slow = c && (c.saveData || ['slow-2g', '2g', '3g'].indexOf(c.effectiveType) !== -1 || (c.downlink != null && c.downlink < 1.5));
+                if (!slow) {
+                    document.documentElement.classList.add('hero-pending');
+                    // Show content if scripts fail to load.
+                    setTimeout(function () { document.documentElement.classList.remove('hero-pending'); }, 4000);
+                }
+            }
+        </script>
+    }
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - @studioName</title>
     <link rel="icon" href="~/favicon" />
